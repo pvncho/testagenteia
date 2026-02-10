@@ -24,44 +24,18 @@ agent/
  └── main.py
 ```
 
-## Etapa 2 (actual)
+## Etapa 1 (bootstrap)
 Incluye:
 - Configuración centralizada con dataclasses.
 - Logger con salida a consola y archivo.
-- Wrapper `ccxt` seguro y enfocado en operaciones de lectura (`load_markets`, `fetch_ohlcv`).
-- `data.py` para descargar y limpiar OHLCV en `pandas` (timestamps UTC, deduplicación, validaciones básicas).
-- `main.py` con modo `--check-data` para validar conectividad y datos sin ejecutar órdenes.
-
-## Instalación rápida
-
-```bash
-pip install ccxt pandas numpy pandas-ta
-```
+- `main.py` que valida baseline y muestra configuración/riesgo.
+- Módulos restantes creados como scaffold para completar en etapas siguientes.
 
 ## Ejecución
-
-Bootstrap (sin tocar exchange):
 
 ```bash
 python -m agent.main
 ```
 
-Prueba read-only de datos OHLCV:
-
-```bash
-python -m agent.main --check-data --limit 200
-```
-
-## Windows: error de ruta común
-Si ves:
-
-```text
-cd testagentia
-El sistema no puede encontrar la ruta especificada.
-```
-
-es un typo en el nombre de carpeta. La ruta correcta es `testagenteia`.
-
 ## Nota de seguridad
-- En esta etapa no se envían órdenes y no hay retiros.
-- `--check-data` solo lee mercados y velas.
+En esta etapa no se envían órdenes y no hay conexión a exchange.
